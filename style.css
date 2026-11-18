@@ -1,0 +1,158 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #151512;
+    color: #f5eee0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.encabezado {
+    background: #201d18;
+    padding: 25px 8%;
+    text-align: center;
+    border-bottom: 2px solid #9a713b;
+}
+
+.encabezado h1 {
+    color: #d7ad6a;
+    letter-spacing: 4px;
+    font-size: 30px;
+}
+
+.encabezado nav {
+    margin-top: 18px;
+}
+
+.encabezado nav a {
+    color: #f5eee0;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.encabezado nav a:hover {
+    color: #d7ad6a;
+}
+
+.portada {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background: linear-gradient(90deg, #17140f, #17140fdd, #17140f66),
+                url("https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1600&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.contenido {
+    max-width: 600px;
+}
+
+.etiqueta {
+    color: #d7ad6a;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.contenido h2 {
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.contenido p {
+    margin-bottom: 25px;
+}
+
+.boton {
+    display: inline-block;
+    background: #9a713b;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.boton:hover {
+    background: #bd9256;
+}
+
+.categorias {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.categorias h2,
+.acerca h2 {
+    color: #d7ad6a;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.tarjeta {
+    background: #25231e;
+    padding: 28px 20px;
+    border: 1px solid #51432e;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    border-color: #d7ad6a;
+}
+
+.tarjeta span {
+    font-size: 35px;
+}
+
+.tarjeta h3 {
+    color: #d7ad6a;
+    margin: 12px 0;
+}
+
+.acerca {
+    background: #201d18;
+    padding: 55px 10%;
+    text-align: center;
+}
+
+.acerca p {
+    max-width: 750px;
+    margin: 15px auto 0;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #aaa08f;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .encabezado nav a {
+        display: inline-block;
+        margin: 6px;
+    }
+
+    .contenido h2 {
+        font-size: 32px;
+    }
+}
