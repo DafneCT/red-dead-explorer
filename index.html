@@ -16,6 +16,7 @@
         <nav>
             <a href="#inicio">Inicio</a>
             <a href="#categorias">Categorías</a>
+            <a href="#cuenta">Mi cuenta</a>
             <a href="#acerca">Acerca del proyecto</a>
         </nav>
     </header>
@@ -38,45 +39,115 @@
             <h2>¿Qué deseas explorar?</h2>
             <p>Selecciona una categoría para comenzar tu aventura.</p>
 
+            <div class="panel-progreso">
+                <h3>Tu progreso</h3>
+                <progress id="barra-progreso" value="0" max="2" aria-label="Progreso general"></progress>
+                <p id="texto-progreso">0 de 2 fichas completadas (0%)</p>
+                <p id="estado-progreso" role="status">Inicia sesión para guardar tu progreso.</p>
+                <button type="button" id="reiniciar" disabled>Reiniciar progreso</button>
+            </div>
             <div class="contenedor-tarjetas">
-                <article class="tarjeta">
-                    <span>🐺</span>
+                <button type="button" class="tarjeta tarjeta--misiones proxima">
+                    <h3>Misiones secundarias</h3>
+                    <p>Próximamente</p>
+                </button>
+
+                <button type="button" class="tarjeta tarjeta--animales proxima">
                     <h3>Animales legendarios</h3>
-                    <p>Descubre las criaturas más especiales del oeste.</p>
-                </article>
+                    <p>Próximamente</p>
+                </button>
 
-                <article class="tarjeta">
-                    <span>💎</span>
-                    <h3>Tesoros</h3>
-                    <p>Encuentra riquezas escondidas por todo el mapa.</p>
-                </article>
-
-                <article class="tarjeta">
-                    <span>🦴</span>
+                <button type="button" class="tarjeta tarjeta--huesos proxima">
                     <h3>Huesos de dinosaurio</h3>
-                    <p>Localiza todos los restos prehistóricos.</p>
-                </article>
+                    <p>Próximamente</p>
+                </button>
+                <a class="tarjeta tarjeta--tesoros" href="#guia-tesoros">
+    <h3>Tesoros</h3>
+    <p>Sigue pistas y encuentra riquezas escondidas en el oeste.</p>
+</a>
 
-                <article class="tarjeta">
-                    <span>🌿</span>
-                    <h3>Plantas y hierbas</h3>
-                    <p>Conoce las plantas que puedes recolectar.</p>
-                </article>
+                <a class="tarjeta tarjeta--easter-eggs" href="#guia-easter-eggs">
+                    <h3>Easter eggs</h3>
+                    <p>Descubre misterios, referencias y secretos poco conocidos.</p>
+                </a>
 
-                <article class="tarjeta">
-                    <span>🔫</span>
-                    <h3>Armas raras</h3>
-                    <p>Encuentra armas únicas y especiales.</p>
-                </article>
-
-                <article class="tarjeta">
-                    <span>🐎</span>
+                <button type="button" class="tarjeta tarjeta--caballos proxima">
                     <h3>Caballos</h3>
-                    <p>Descubre caballos y sus ubicaciones.</p>
-                </article>
+                    <p>Próximamente</p>
+                </button>
+
+                <button type="button" class="tarjeta tarjeta--plantas proxima">
+                    <h3>Plantas y hierbas</h3>
+                    <p>Próximamente</p>
+                </button>
+
+                <button type="button" class="tarjeta tarjeta--armas proxima">
+                    <h3>Armas raras</h3>
+                    <p>Próximamente</p>
+                </button>
+
+                <button type="button" class="tarjeta tarjeta--encuentros proxima">
+                    <h3>Encuentros aleatorios</h3>
+                    <p>Próximamente</p>
+                </button>
+
+                <button type="button" class="tarjeta tarjeta--peces proxima">
+                    <h3>Peces legendarios</h3>
+                    <p>Próximamente</p>
+                </button>
             </div>
         </section>
-
+         <section class="guia-tesoros guia" id="guia-tesoros" hidden>
+            <h2>Guía de tesoros</h2>
+            <article class="ficha">
+                <h3>Tesoro de la Banda de Jack Hall</h3>
+                <img class="imagen-ficha" src="images/jack-hall.webp" alt="Tesoro de la Banda de Jack Hall" loading="lazy">
+                <p><strong>Disponibilidad:</strong> Desde el capítulo 2.</p>
+                <p><strong>Ubicación:</strong> New Hanover y Ambarino.</p>
+                <p><strong>Recompensa:</strong> Dos lingotes de oro (1,000 dólares del juego).</p>
+                <h4>Pasos para encontrarlo</h4>
+                <ol>
+                    <li>Encuentra a Máximo cerca de Flatneck Station y consigue su mapa.</li>
+                    <li>Ve a Caliban's Seat y busca el segundo mapa en una grieta entre las rocas.</li>
+                    <li>En Cotorra Springs, busca el tercer mapa en las pilas de piedras cerca de los géiseres.</li>
+                    <li>Viaja a O'Creagh's Run y revisa debajo de una roca en la pequeña isla del lago.</li>
+                </ol>
+                <p class="fuente">Fuente: <a href="https://www.rdr2.org/guides/jack-hall-gang-treasure-hunt-guide/" target="_blank" rel="noopener noreferrer">RDR2.org</a></p>
+                <label class="marcar"><input type="checkbox" data-ficha="jack-hall" disabled> He completado este tesoro</label>
+            </article>
+        </section>
+        <section class="guia" id="guia-easter-eggs" hidden>
+            <h2>Guía de Easter eggs</h2>
+            <article class="ficha">
+                <h3>OVNI de Hani's Bethel</h3>
+                <img class="imagen-ficha" src="images/ovni.webp" alt="Avistamiento del OVNI en Hani's Bethel" loading="lazy">
+                <p><strong>Ubicación:</strong> Hani's Bethel, al norte de Emerald Ranch, New Hanover.</p>
+                <p><strong>Recompensa:</strong> Descubrimiento de un secreto; sin recompensa material.</p>
+                <h4>Pasos para encontrarlo</h4>
+                <ol>
+                    <li>Entra en la cabaña abandonada de Hani's Bethel.</li>
+                    <li>Busca y lee la nota del sermón misterioso.</li>
+                    <li>Regresa a la cabaña alrededor de las 2:00 a. m. (hora del juego).</li>
+                    <li>Observa el resplandor verde y mira hacia el cielo para ver el OVNI.</li>
+                </ol>
+                <label class="marcar"><input type="checkbox" data-ficha="ovni" disabled> He descubierto este Easter egg</label>
+            </article>
+        </section>
+        <section class="cuenta" id="cuenta">
+            <h2>Mi cuenta</h2>
+            <p id="estado-cuenta" role="status" aria-live="polite">Conectando...</p>
+            <form id="form-cuenta">
+                <label for="correo">Correo electrónico</label>
+                <input id="correo" type="email" autocomplete="email" maxlength="254" required>
+                <label for="contrasena">Contraseña (mínimo 8 caracteres)</label>
+                <input id="contrasena" type="password" autocomplete="current-password" minlength="8" maxlength="72" required>
+                <div class="acciones-cuenta">
+                    <button type="submit" id="entrar" disabled>Iniciar sesión</button>
+                    <button type="submit" id="registrar" disabled>Crear cuenta</button>
+                </div>
+            </form>
+            <button type="button" id="salir" hidden>Cerrar sesión</button>
+        </section>
         <section class="acerca" id="acerca">
             <h2>Acerca de Red Dead Explorer</h2>
             <p>
@@ -93,6 +164,7 @@
         <p>Proyecto de fans, no afiliado a Rockstar Games.</p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
 </body>
 </html>

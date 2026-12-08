@@ -48,8 +48,8 @@ body {
     display: flex;
     align-items: center;
     padding: 70px 10%;
-    background: linear-gradient(90deg, #17140f, #17140fdd, #17140f66),
-                url("https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1600&q=85");
+    background: radial-gradient(ellipse at 75% 45%, rgba(154, 113, 59, 0.22), transparent 40%),
+                linear-gradient(115deg, #151512, #201D18 65%, #151512);
     background-size: cover;
     background-position: center;
 }
@@ -107,27 +107,88 @@ body {
 }
 
 .tarjeta {
-    background: #25231e;
-    padding: 28px 20px;
-    border: 1px solid #51432e;
+    --fondo-tarjeta: repeating-linear-gradient(135deg, rgba(215, 173, 106, 0.035) 0 1px, transparent 1px 9px),
+                     radial-gradient(ellipse at 75% 15%, rgba(154, 113, 59, 0.2), transparent 55%),
+                     linear-gradient(145deg, #201D18, #151512 78%);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    height: 250px;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    padding: 24px 22px;
+    border: 1px solid #9A713B;
     border-radius: 8px;
-    transition: transform 0.3s;
+    background: #201D18;
+    text-align: left;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta::before,
+.tarjeta::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.tarjeta::before {
+    z-index: 0;
+    background: var(--fondo-tarjeta) center / cover no-repeat;
+    filter: brightness(0.9);
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.tarjeta::after {
+    z-index: 1;
+    background: linear-gradient(180deg, transparent 34%, rgba(21, 21, 18, 0.55) 62%, rgba(21, 21, 18, 0.97) 100%);
+}
+
+.tarjeta--animales {
+    --fondo-tarjeta: url("images/animales.webp");
+}
+
+.tarjeta--tesoros {
+    --fondo-tarjeta: url("images/tesoros.webp");
+}
+
+.tarjeta--caballos {
+    --fondo-tarjeta: url("images/caballos.webp");
+}
+
+.tarjeta h3,
+.tarjeta p {
+    position: relative;
+    z-index: 2;
 }
 
 .tarjeta:hover {
-    transform: translateY(-6px);
-    border-color: #d7ad6a;
+    transform: translateY(-5px);
+    border-color: #D7AD6A;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
 }
 
-.tarjeta span {
-    font-size: 35px;
+.tarjeta:hover::before {
+    filter: brightness(1);
+    transform: scale(1.025);
 }
 
 .tarjeta h3 {
-    color: #d7ad6a;
-    margin: 12px 0;
+    margin: 0 0 9px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(215, 173, 106, 0.65);
+    color: #F5EEE0;
+    font-size: 1.15rem;
+    line-height: 1.3;
 }
 
+.tarjeta p {
+    color: #F5EEE0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
 .acerca {
     background: #201d18;
     padding: 55px 10%;
@@ -156,3 +217,42 @@ footer {
         font-size: 32px;
     }
 }
+.tarjeta {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+
+.guia-tesoros h2 {
+    color: #d7ad6a;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+/* Nuevas funciones: fichas, cuenta y progreso */
+[hidden] { display: none !important; }
+.guia, .cuenta { padding: 55px 8%; text-align: center; }
+.guia h2, .cuenta h2, .panel-progreso h3, .ficha h3 { color: #d7ad6a; }
+.ficha, .panel-progreso, #form-cuenta { background: #201d18; border: 1px solid #9a713b; border-radius: 8px; padding: 24px; max-width: 780px; margin: 24px auto; }
+.ficha { text-align: left; }
+.ficha h3 { font-size: 1.5rem; margin-bottom: 12px; }
+.ficha h4 { margin-top: 18px; }
+.ficha p, .ficha li { margin: 8px 0; }
+.ficha ol { padding-left: 24px; }
+.imagen-ficha { width: 100%; max-height: 340px; object-fit: cover; border-radius: 6px; }
+.fuente { font-size: .85rem; }
+.fuente a { color: #d7ad6a; }
+.marcar { display: flex; gap: 12px; align-items: center; border-top: 1px solid #9a713b; margin-top: 22px; padding-top: 18px; }
+.marcar input { width: 22px; height: 22px; accent-color: #d7ad6a; }
+progress { width: 100%; height: 24px; accent-color: #d7ad6a; margin: 12px 0; }
+#estado-progreso, #estado-cuenta { margin: 10px 0; overflow-wrap: anywhere; }
+#form-cuenta { max-width: 480px; text-align: left; display: grid; gap: 10px; }
+#form-cuenta input { width: 100%; padding: 12px; border: 1px solid #9a713b; border-radius: 4px; background: #151512; color: #f5eee0; font: inherit; }
+.acciones-cuenta { display: flex; flex-wrap: wrap; gap: 10px; }
+.cuenta button, #reiniciar { padding: 10px 16px; border: 1px solid #9a713b; border-radius: 4px; background: #9a713b; color: white; font: inherit; cursor: pointer; }
+button:disabled, input:disabled { opacity: .65; cursor: not-allowed; }
+button.tarjeta { font: inherit; width: 100%; color: inherit; }
+.proxima p { color: #d7ad6a; font-weight: bold; }
+:focus-visible { outline: 2px solid #d7ad6a; outline-offset: 3px; }
+@media(max-width:600px) { .ficha,.panel-progreso,#form-cuenta { padding: 16px; } }
